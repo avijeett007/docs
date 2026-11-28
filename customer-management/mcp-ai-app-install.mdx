@@ -1,0 +1,98 @@
+---
+title: "Add to Claude, ChatGPT & Codex"
+description: "Install your MCP server into Claude, ChatGPT, and Codex in a few clicks from the Connected Apps page."
+---
+
+## Overview
+
+The **Add to your AI apps** panel on the **Connected Apps** page gives you ready-made install instructions for the most common AI tools, so you don't have to look up the steps yourself. Each button or snippet is pre-filled with your MCP server URL and account details.
+
+<Note>
+  This panel appears only when your portal has MCP access enabled and the AI apps feature is on. If you don't see it, contact your portal administrator.
+</Note>
+
+> 📷 **Screenshot needed:** _Add a screenshot of the Connected Apps page showing the "Add to your AI apps" panel with the Claude, ChatGPT, and Codex sections visible._
+
+## Install in Claude
+
+1. Go to **Settings → Connected Apps** in your portal.
+2. In the **Add to your AI apps** panel, click **Install in Claude**.
+3. Claude opens (or the web page redirects you) with the connector name and URL already filled in.
+4. Click **Connect** in Claude's dialog, sign in when prompted, and approve the access.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the "Install in Claude" button and the resulting Claude prefilled dialog._
+
+<Note>
+  The **Install in Claude** button requires that your MCP server is accessible over HTTPS on the standard port (443). If your server uses a non-standard port or HTTP, the button is replaced with a note — copy the URL manually and add the server in Claude's settings.
+</Note>
+
+## Install in Codex
+
+The panel shows two commands pre-filled with your server name and URL. Copy and run them in your terminal:
+
+```bash
+codex mcp add <name> --url <your-mcp-url>
+codex mcp login <name>
+```
+
+A browser tab opens for sign-in after the second command.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the Codex section in the panel with the two copy buttons._
+
+## Install in ChatGPT
+
+ChatGPT doesn't have a one-click install link. The panel shows the steps and a **Copy URL** button:
+
+1. In ChatGPT, go to **Settings → Connectors → Advanced**.
+2. Enable **Developer mode**.
+3. Create a new connector and paste your MCP server URL.
+4. Sign in when ChatGPT opens the sign-in flow.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the ChatGPT section in the panel with the step list and the Copy URL button._
+
+## Get a Claude app for your tools
+
+The panel also offers a **Copy prompt for Claude** button. This copies a prompt that you paste into Claude's chat. Claude then publishes a small app to your own Claude account that:
+
+- Lists every tool your MCP server exposes
+- Lets you run tools with a single click from inside Claude
+- Shows a **Connect** button if the server isn't connected yet
+
+This is your own private copy of the app — it lives in your Claude artifacts and is not shared by default.
+
+> 🎬 **Video walkthrough:** _Record a short clip showing: copying the prompt, pasting it into Claude, waiting for the artifact to publish, connecting the server, and running a tool from the app._
+
+### How to publish the Claude app
+
+1. Click **Copy prompt for Claude** in the panel.
+2. Open a new Claude conversation and paste the prompt.
+3. Claude reads your tool list and publishes a private artifact.
+4. If the server isn't connected yet, the app shows a **Connect** button — click it and sign in.
+5. Once connected, tools appear as clickable buttons in the app.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the published Claude artifact showing tool buttons, ideally with one tool's result visible._
+
+## Multiple app profiles
+
+If your portal has named app profiles (for example, "Inbox Helper" or "Sales Tools"), the panel shows separate install options for each profile, alongside the full server. Each profile has its own URL and a narrower set of tools.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the panel when multiple profiles are present, showing one entry per profile._
+
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| "Install in Claude" button is missing | Your MCP server may not be on HTTPS port 443. Copy the URL and add it manually in Claude's settings |
+| Claude app shows "Connect" after publishing | Click Connect and sign in. The app detects the server state on load |
+| Codex commands produce a 401 error | Re-run `codex mcp login <name>` to refresh your sign-in |
+| ChatGPT can't find the server | Confirm you're in Developer mode and pasted the full URL including `https://` |
+
+## Related pages
+
+- [MCP OAuth Connections](/customer-management/mcp-oauth-connections) — how the OAuth sign-in flow works
+- [MCP Tokens](/partner-portal/ai-agents/mcp/tokens) — manual static tokens for tools that don't support OAuth
+- [MCP App Profiles](/partner-portal/ai-agents/mcp/app-profiles) — named subsets of tools with their own MCP URLs
+
+---
+
+> Source: [knotie-ai-pro#2195](https://github.com/avijeett007/knotie-ai-pro/pull/2195) — _feat(mcp-oauth): Install in Claude / ChatGPT / Codex and a Claude app template (KNOTI-1266)_
