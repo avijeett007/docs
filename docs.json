@@ -169,6 +169,7 @@
               "partner-portal/settings/customer-tier-pricing",
               "partner-portal/settings/saas-portal-mode",
               "partner-portal/settings/mcp-custom-domain",
+              "partner-portal/settings/mcp-oauth",
               "partner-portal/settings/approval-defaults",
               "partner-portal/settings/notification-preferences",
               "partner-portal/settings/redirect-domains",
