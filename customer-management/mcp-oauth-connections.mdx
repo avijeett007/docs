@@ -1,0 +1,98 @@
+---
+title: "MCP OAuth Connections"
+description: "Sign in to AI tools such as Claude Desktop and Cursor using your Knotie account, without manually copying API tokens."
+---
+
+## What MCP OAuth connections are
+
+**MCP OAuth connections** let you authorise an AI tool — such as Claude Desktop, Cursor, or ChatGPT — to access your connected apps through a standard sign-in flow, the same way you'd connect a third-party app to your Google account. You don't need to create or copy an API token; you just sign in and choose what the AI tool is allowed to do.
+
+This replaces the older pattern of creating a static MCP token in the partner portal and pasting it into each AI tool.
+
+<Note>
+  MCP OAuth connections require the **MCP Access** feature to be enabled on your account. If you can't see the Connected Apps page, ask your portal administrator to enable it.
+</Note>
+
+> 📷 **Screenshot needed:** _Add a screenshot of the Connected Apps page (`/platform/settings/connected-apps`) showing the main connection list and the "Connect" button._
+
+## How it works
+
+1. An AI tool (the "client") redirects you to your portal's sign-in page.
+2. You sign in with your usual credentials (email link, passkey, etc.).
+3. A consent screen lists what the AI tool wants to access — specific apps, tools, or your whole account.
+4. You approve (or deny). The AI tool receives a secure access token that it uses to call your tools.
+5. The connection appears in **Settings → Connected Apps**, where you can review or revoke it at any time.
+
+The token the AI tool receives expires and refreshes automatically — you don't need to intervene.
+
+> 🎬 **Video walkthrough:** _Record a short clip walking through the full OAuth sign-in flow: opening the AI tool, the redirect to the sign-in page, the consent screen, and the connection appearing in Connected Apps._
+
+## Connect an AI tool using OAuth
+
+The exact steps depend on which AI tool you are using. All of them need the same thing: your MCP server URL.
+
+Your portal administrator can tell you the URL, or you can find it on the **Connected Apps** page — it looks like `https://mcp.yourcompany.com/api/mcp` or `https://mcp.knotie-ai.pro/api/mcp`.
+
+### Claude Desktop
+
+1. Open Claude Desktop and go to **Settings → Developer**.
+2. Add a new MCP server. Enter your server URL.
+3. Claude will redirect you to sign in. Sign in and approve the access request.
+
+### Cursor
+
+1. Open Cursor and go to **Settings → Features → MCP Servers**.
+2. Add your server URL.
+3. Cursor opens a sign-in window. Sign in and approve.
+
+### Codex (OpenAI)
+
+Run these two commands in your terminal:
+
+```bash
+codex mcp add <name> --url <your-mcp-url>
+codex mcp login <name>
+```
+
+A browser window opens for sign-in.
+
+<Tip>
+  If your portal has a **Connected Apps** page with an **Add to your AI apps** panel, you can get pre-filled install instructions for Claude, ChatGPT, and Codex from there — no manual setup needed.
+</Tip>
+
+## What you can allow
+
+The consent screen lists the apps and tools the AI client is requesting. You can approve or deny the request as a whole. If you want to restrict access further (for example, allow only specific apps), contact your portal administrator to adjust the defaults or use a narrower-scoped token instead.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the OAuth consent screen showing the app list and the Approve / Deny buttons._
+
+## Manage and revoke connections
+
+Go to **Settings → Connected Apps**. Each row shows:
+
+- The name of the AI tool or app that connected
+- When it last accessed your data
+- Which apps it can reach
+
+To remove a connection, click **Revoke**. The AI tool's token stops working immediately.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the Connected Apps list with the Revoke button visible on a row._
+
+## Troubleshooting
+
+| Problem | What to check |
+|---|---|
+| Sign-in page shows an error | Make sure you are using the right email address and that your account is active |
+| Connection shows up but tools fail | The AI tool's token may have expired — try disconnecting and reconnecting |
+| Consent screen doesn't appear | The AI tool may be using a first-party sign-in that skips consent — this is normal |
+| "Server not connected" in Claude | Select the server in Claude's connector picker and sign in again |
+
+## Related pages
+
+- [Add to Claude, ChatGPT & Codex](/customer-management/mcp-ai-app-install) — one-click install instructions and the Claude app template
+- [MCP Tokens](/partner-portal/ai-agents/mcp/tokens) — static tokens for tools that don't support OAuth
+- [MCP API reference](/api-reference/mcp/introduction) — endpoint documentation
+
+---
+
+> Source: [knotie-ai-pro#2183](https://github.com/avijeett007/knotie-ai-pro/pull/2183) — _KNOTI-1260: MCP OAuth connections Phase 1 — white-label OAuth 2.1 sign-in for the customer MCP server_
