@@ -85,7 +85,11 @@ By default, a token gives the AI tool the complete list of tools at once (**full
 2. On the **Token List** tab, find the token.
 3. Revoke or delete it, then confirm.
 
-The token stops working immediately.
+The token stops working within 60 seconds on portals where **immediate token revocation** is enabled. On portals where it is not enabled, the token remains valid until its JWT expiry (typically up to 24 hours), even after revocation — this is the legacy behaviour. Contact your portal administrator if you need to know which mode is active.
+
+<Tip>
+  Revoking a token is always the right move if you suspect it has been compromised. Even in legacy mode, revoking stops new sessions from starting — it just doesn't interrupt active ones immediately.
+</Tip>
 
 ## Troubleshooting
 
@@ -99,3 +103,8 @@ The token stops working immediately.
 - [MCP API reference](/api-reference/mcp/introduction) – endpoint documentation
 - [MCP tool modes](/api-reference/mcp/tool-modes) – full vs meta mode, and API options for limiting apps
 - [AI Assistant in the portal (WebMCP)](/partner-portal/webmcp-ai-assistant)
+- [MCP OAuth Connections](/customer-management/mcp-oauth-connections) – OAuth-based sign-in as an alternative to static tokens
+
+---
+
+> Source: [knotie-ai-pro#2191](https://github.com/avijeett007/knotie-ai-pro/pull/2191) — _feat(hub): flagged N8nToken row check so revoked MCP tokens stop working (KNOTI-1270)_
