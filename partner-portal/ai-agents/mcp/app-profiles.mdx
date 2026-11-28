@@ -1,0 +1,98 @@
+---
+title: "MCP App Profiles"
+description: "Create named subsets of tools served at their own MCP URLs — give each AI tool or use-case only the tools it needs."
+---
+
+## What app profiles are
+
+An **MCP app profile** is a named slice of your customers' tools, served at a dedicated URL such as `/a/inbox/mcp`. Instead of giving an AI tool access to everything, you define a profile that exposes only the tools relevant to a specific use-case.
+
+For example:
+- An **Inbox Helper** profile exposes only Gmail and email tools.
+- A **Sales Assistant** profile exposes CRM and calendar tools.
+- A **Full Access** profile gives the complete tool set.
+
+Each profile has its own MCP URL, its own connector name, and optionally its own instructions for the AI.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the MCP App Profiles management page, showing a list of profiles with their slugs, names, and enabled state._
+
+## Why use profiles
+
+- **Least-privilege access** — an AI tool that only needs email doesn't need to see CRM or file tools.
+- **Multiple AI tools, different scopes** — point your customer's Claude to the Inbox profile and their Codex to the Dev Tools profile.
+- **Branding** — each profile has its own connector name shown in the AI tool's interface.
+
+## Knotie-managed profiles
+
+Knotie ships a set of built-in profiles (for example, one for Gmail tools, one for CRM tools). These appear automatically for all partners and customers. You cannot edit Knotie-managed profiles, but you can create your own alongside them.
+
+## Create a profile
+
+<Note>
+  Creating custom profiles requires the **MCP App Profiles** feature enabled on your partner account. Contact Knotie support if you don't see the option.
+</Note>
+
+1. Go to **Settings → MCP App Profiles** (or the equivalent page in your partner portal).
+2. Click **New profile**.
+3. Enter:
+   - **Slug** — a URL-safe name, lowercase, up to 48 characters (for example, `inbox` or `sales-tools`). Customers will see this in the URL.
+   - **Name** — the human-readable profile name shown in the AI tool's connector picker.
+   - **Tools** — the exact MCP tool names or patterns such as `gmail_*` to include.
+   - **Description** (optional) — a short note shown on the consent screen.
+   - **Instructions** (optional) — text sent to the AI as MCP `initialize` instructions for this profile.
+4. Click **Save**. The profile is live immediately.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the "Create profile" form with the Slug, Name, and Tools fields visible._
+
+> 🎬 **Video walkthrough:** _Record a short clip showing: creating a profile, sharing the per-app URL with a customer, and the customer connecting the profile in their AI tool._
+
+## Per-app URLs
+
+Each profile has its own MCP URL:
+
+```
+https://<your-mcp-domain>/a/<slug>/mcp
+```
+
+For example, the `inbox` profile on `mcp.yourcompany.com` is at:
+
+```
+https://mcp.yourcompany.com/a/inbox/mcp
+```
+
+The general MCP URL (`/api/mcp`) still works and exposes all tools. Per-app URLs are additive.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the profile detail view with the per-app URL highlighted._
+
+## Share a profile with customers
+
+You can copy a profile's URL and share it directly, or point customers to their **Connected Apps** page, where the **Add to your AI apps** panel lists all available profiles alongside the full server.
+
+## Slug rules
+
+- Lowercase letters, numbers, and hyphens only (`a-z`, `0-9`, `-`).
+- 1–48 characters.
+- Must be unique within your partner account.
+- A partner slug cannot match a Knotie-managed slug — if there is a conflict, Knotie's profile takes precedence on the `/a/<slug>/mcp` URL.
+
+## Enable and disable profiles
+
+Toggle the **Enabled** switch on any profile to make it visible (or invisible) on the per-app URL and the Connected Apps install panel. Disabling a profile does not revoke existing tokens.
+
+## Troubleshooting
+
+| Problem | What to check |
+|---|---|
+| Per-app URL returns 404 | Confirm the profile is enabled and the slug is spelled correctly |
+| Tools are missing | The tool names in the profile may not match the connected tools exactly. Check exact names against `tools/list` on the full URL |
+| Profile not visible in the install panel | The profile may be disabled or the customer may not have MCP access |
+
+## Related pages
+
+- [MCP OAuth Connections](/customer-management/mcp-oauth-connections) — how customers sign in to your MCP server
+- [Add to Claude, ChatGPT & Codex](/customer-management/mcp-ai-app-install) — the install panel that surfaces these profiles to customers
+- [MCP Tokens](/partner-portal/ai-agents/mcp/tokens) — static tokens, also scopeable to specific apps
+
+---
+
+> Source: [knotie-ai-pro#2194](https://github.com/avijeett007/knotie-ai-pro/pull/2194) — _feat(mcp-oauth): app profiles and per-app MCP URLs (KNOTI-1265)_
