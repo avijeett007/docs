@@ -1,0 +1,59 @@
+---
+title: "MCP OAuth Settings"
+description: "Configure how customers sign in to your MCP server — including whether Knotie's own apps skip the consent screen."
+---
+
+## Overview
+
+The **MCP OAuth Settings** page controls the sign-in and consent behaviour for your partner's MCP server. When customers use an AI tool that supports OAuth, they see a sign-in page and a consent screen before the AI tool gets access. This page lets you adjust those defaults.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the MCP OAuth Settings page (or the relevant section in Platform Settings) showing the consent options._
+
+## Skip consent for Knotie's first-party apps
+
+By default, customers are always shown a consent screen before an AI tool connects to their account. This is the safest setting.
+
+**Knotie's first-party apps** — the web portal, the Windows app, and the Mac app — sign in with a pre-registered client and PKCE. Because these clients are built and maintained by Knotie, they never store credentials on a third-party server.
+
+If you turn on **Skip consent for Knotie's first-party apps**, customers who sign in through one of these apps go straight through without seeing the consent screen. The sign-in step (entering their email or using a passkey) still happens — only the "this app wants to access…" dialog is skipped.
+
+<Warning>
+  Turning this on is a trust decision. Customers will not see which apps and tools Knotie's apps are requesting. Only enable this if you are comfortable that your customers trust Knotie's first-party products fully.
+</Warning>
+
+### How to change the setting
+
+1. Go to **Settings → MCP OAuth** in your partner portal.
+2. Find the **Consent** section.
+3. Toggle **Skip consent for Knotie's first-party apps**.
+4. Click **Save**.
+
+The change takes effect immediately for new sign-in sessions. Existing connections are not affected.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the toggle for "Skip consent for Knotie's first-party apps" in the on and off state._
+
+## What stays the same
+
+Regardless of this setting:
+
+- **Sign-in is never skipped.** Customers always enter their credentials.
+- **Third-party clients (dynamic registration, ChatGPT, Cursor, etc.)** always show the consent screen.
+- **Existing connections** are not changed.
+- **Revocation** still works immediately.
+
+## Troubleshooting
+
+| Problem | What to check |
+|---|---|
+| Customers are still seeing a consent screen after turning the toggle on | Confirm you clicked **Save**. Also confirm the customer is using a first-party Knotie app, not a third-party client |
+| I can't find the MCP OAuth Settings page | The page requires the **MCP Access** feature. Contact Knotie support if the page is missing |
+
+## Related pages
+
+- [MCP OAuth Connections](/customer-management/mcp-oauth-connections) — the customer-facing sign-in and consent flow
+- [MCP Custom Domain](/partner-portal/settings/mcp-custom-domain) — serving the MCP server from your own branded hostname
+- [MCP App Profiles](/partner-portal/ai-agents/mcp/app-profiles) — named tool subsets with per-app URLs
+
+---
+
+> Source: [knotie-ai-pro#2193](https://github.com/avijeett007/knotie-ai-pro/pull/2193) — _feat(mcp-oauth): first-party app sign-in with partner-controlled consent skip (KNOTI-1267)_
