@@ -1,0 +1,108 @@
+---
+title: "Connect Claude with Sign-In (MCP OAuth)"
+description: "Let Claude Desktop, hosted Claude, and other AI tools connect to your partner MCP server by signing in through your portal — no token copying required."
+---
+
+## Overview
+
+The **MCP OAuth sign-in flow** lets end-users connect Claude Desktop, hosted Claude, Cursor, Windsurf, and other OAuth-capable AI tools to your partner's MCP server by signing in through your Knotie AI Pro portal. No tokens are copied or pasted — the tool handles the exchange automatically.
+
+This is an **alternative** to [MCP Tokens](/partner-portal/ai-agents/mcp/tokens), which use static bearer tokens. The sign-in flow suits situations where you want customers to authenticate interactively rather than manage long-lived tokens.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the Claude Desktop MCP connection panel showing the partner's sign-in page loading inside the OAuth consent flow._
+
+> 🎬 **Video walkthrough:** _Record a short clip walking through connecting Claude Desktop to a Knotie AI Pro MCP server using the sign-in flow — from pasting the server URL into Claude to completing consent and making the first tool call._
+
+## Prerequisites
+
+| Requirement | Details |
+|---|---|
+| **MCP OAuth enabled** | Your platform must have `MCP_OAUTH_ENABLED=true`. Contact Knotie support to enable it for your account if the sign-in flow is not working. |
+| **Claude Desktop / hosted Claude** | Any OAuth 2.1-capable MCP client. Claude Desktop 0.9+ and hosted Claude at claude.ai both support it. |
+| **Partner portal** | Your customers sign in through your partner portal domain (e.g. `yourcompany.knotie-ai.pro` or your custom domain). |
+
+## MCP server URL to give your customers
+
+Your MCP server URL depends on whether you have a [custom MCP domain](/partner-portal/settings/mcp-custom-domain):
+
+| Setup | MCP Server URL |
+|---|---|
+| Custom MCP domain (e.g. `mcp.yourcompany.com`) | `https://mcp.yourcompany.com/api/mcp` |
+| Default Knotie subdomain | `https://mcp.knotie-ai.pro/p/<your-subdomain>/api/mcp` |
+
+Replace `<your-subdomain>` with your partner subdomain (visible on the **Settings → General** page).
+
+## How customers connect
+
+### In Claude Desktop
+
+1. Open **Claude Desktop → Settings → Developer → Edit Config**.
+2. Add your MCP server under `mcpServers`:
+
+```json
+{
+  "mcpServers": {
+    "knotie": {
+      "url": "https://mcp.knotie-ai.pro/p/yoursubdomain/api/mcp"
+    }
+  }
+}
+```
+
+3. Save the file and restart Claude Desktop.
+4. Claude Desktop detects that the server requires sign-in and opens your partner portal in the browser.
+5. The customer signs in with their portal credentials.
+6. After consenting to the requested tools, Claude Desktop stores the token automatically.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the Claude Desktop config file with the MCP server URL filled in, and a second screenshot of the consent screen showing the partner's branding and the tool scope._
+
+### In hosted Claude (claude.ai)
+
+1. Go to **claude.ai → Settings → Integrations** (or use the "Add connector" button in a conversation).
+2. Enter the MCP server URL for your partner.
+3. When prompted, sign in through your partner portal.
+4. After consent, the connector appears in Claude's tool list.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the claude.ai "Add connector" / Integrations panel, showing the URL field and the sign-in prompt._
+
+## Sign-in and consent
+
+The OAuth flow happens entirely on your partner portal domain:
+
+1. The AI tool discovers your authorization server from the MCP server's metadata.
+2. It redirects the user to your portal's sign-in page (the same login your customers use).
+3. After sign-in, the user sees a **consent screen** listing which tools the connection will access and a configurable **spend cap** (in Knotie credits).
+4. On approval, the tool receives a short-lived access token and a refresh token. It never sees the user's password.
+
+The spend cap defaults to 500 credits and can be adjusted by the user on the consent screen. Each tool call costs 0.1 Knotie credits.
+
+## Troubleshooting
+
+### "Couldn't register with … sign-in service"
+
+This error appeared in Claude Desktop and hosted Claude before the **November 2026** fix (knotie-ai-pro#2207). It was caused by the OAuth metadata advertising `client_secret_post` as a registration method, while the registration endpoint only accepts `none`. The fix restricts the advertised methods to `none`, which is what Claude uses.
+
+**If you see this error on a Knotie platform version older than November 2026**, update the platform. If you're on an up-to-date version and still see it, verify that `MCP_OAUTH_ENABLED` is set to `true`.
+
+### Sign-in page does not load
+
+- Check that your partner portal is reachable at its domain.
+- Confirm the MCP server URL you gave the customer is correct (see the table above).
+- If using a custom MCP domain, verify that domain is [verified and active](/partner-portal/settings/mcp-custom-domain).
+
+### Token expired or tools unavailable
+
+OAuth access tokens expire after 1 hour by default. The AI tool refreshes them automatically using the refresh token (valid for 30 days). If the tool shows an error after 30 days of inactivity, the customer needs to sign in again.
+
+## Legacy bearer tokens vs. sign-in
+
+| | MCP Tokens (bearer) | Sign-In (OAuth) |
+|---|---|---|
+| **Setup** | Partner creates a token; customer pastes it in | Customer signs in through the portal |
+| **Rotation** | Manual | Automatic (refresh tokens) |
+| **Revocation** | Delete the token in the portal | Grant can be revoked from the portal (coming soon) |
+| **Best for** | Server-to-server or automated workflows | Interactive AI tools (Claude, Cursor) used by human customers |
+
+---
+
+> Source: [knotie-ai-pro#2207](https://github.com/avijeett007/knotie-ai-pro/pull/2207) — _fix(mcp-oauth): advertise only the auth method registration accepts_

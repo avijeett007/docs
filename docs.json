@@ -100,6 +100,7 @@
             "pages": [
               "partner-portal/ai-agents-overview",
               "partner-portal/ai-agents/mcp/tokens",
+              "partner-portal/ai-agents/mcp/oauth-sign-in",
               "partner-portal/webmcp-ai-assistant",
               "partner-portal/agent-analytics",
               "partner-portal/ai-usage/overview",
