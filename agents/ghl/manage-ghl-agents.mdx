@@ -31,6 +31,20 @@ If the list is empty:
 - Trigger a test event from GHL.
 - Click **Refresh**.
 
+## GHL tools in MCP-connected agents
+
+GoHighLevel actions (such as creating contacts, updating opportunities, or posting to social accounts) are available as tools in MCP-connected voice agents (Retell, VAPI, and Knova). The platform lists GHL as a connected app alongside other integrations, and tool schemas are served in the standard MCP JSON Schema format.
+
+For a customer who has connected GHL in their portal, the tools appear automatically — no agent rebuild is needed when GHL is connected or reconnected.
+
+<Note>
+Each customer's GHL configuration (including their default location) is isolated. Tools served to one customer's agent will never carry another customer's location defaults.
+</Note>
+
+> 📷 **Screenshot needed:** _Add a screenshot of an MCP tool list (e.g., via the Agent Builder) showing GHL tools alongside Gmail or Slack tools for a customer who has GHL connected._
+
+> Source: [knotie-ai-pro#2215](https://github.com/avijeett007/knotie-ai-pro/pull/2215) — _fix(connect-hub): KNOTI-1278 stop GHL location leak between customers, send valid MCP schemas_
+
 ## Map an agent to a customer
 
 1. Open the agent actions.
