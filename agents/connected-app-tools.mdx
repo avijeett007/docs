@@ -84,6 +84,16 @@ Custom API integrations and tools with pre-filled parameters intentionally keep 
 
 On agent update, Knotie AI Pro removes prior MCP tools before attaching the new one. If a prior tool couldn't be classified (e.g., the VAPI API was temporarily unreachable), the system logs a warning but continues — the new MCP tool is still attached. A subsequent update will clean up any lingering stale tools.
 
+**A tool call failed but credits were still deducted**
+
+When a connected app returns an HTTP error (such as 403 Forbidden or 429 Too Many Requests), the platform now detects the refusal and reports it as an error to the voice agent. Refused calls are **not** charged against the customer's credit balance.
+
+If the voice agent receives a tool-use error response from the platform, the app itself rejected the request — the agent's prompt, the customer's connection, or the app's own limits are worth checking. Credits are not consumed for refused calls.
+
+> 📷 **Screenshot needed:** _Add a screenshot of a failed tool call response in an agent transcript, showing the error message from the connected app (e.g., Gmail returning a 403)._
+
+> Source: [knotie-ai-pro#2213](https://github.com/avijeett007/knotie-ai-pro/pull/2213) — _fix(connect-hub): KNOTI-1275 report refused Composio calls as MCP errors and don't charge_
+
 ## Related pages
 
 - [Import a Retell agent](/agents/retell/import-retell-agent)
