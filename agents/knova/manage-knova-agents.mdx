@@ -68,6 +68,13 @@ The assignment options depend on the agent type. For example, an outbound agent 
 - **A phone number cannot be selected:** confirm the number and agent are active and belong to the intended customer.
 - **The agent uses the fallback:** confirm the per-call value name matches the name declared in Advanced settings.
 - **A website visitor cannot start a call:** follow the [voice widget troubleshooting steps](/agents/knova/voice-widget#microphone-troubleshooting).
+- **"This feature is unavailable because of a setup problem on the platform":** this error appears when the Connect Hub's internal authentication was rejected by the platform. The customer's sign-in is not the problem. If you are a platform admin, verify that the Hub's `MAIN_APP_JWT_SECRET_BASE64` environment variable matches `JWT_SECRET` in the main application, then restart the Connect Hub service. If you are a customer and see this message, contact your platform provider — no action on your part will resolve it.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the "setup problem on the platform" error message as a customer would see it in the Knova agent builder or during a call._
+
+> 🎬 **Video walkthrough:** _Record a short clip showing how a platform admin resolves the Hub auth mismatch (checking env vars, restarting the service, and confirming the error clears)._
+
+> Source: [knotie-ai-pro#2214](https://github.com/avijeett007/knotie-ai-pro/pull/2214) — _fix(connect-hub): KNOTI-1277 clear error when the app rejects the Hub's token_
 
 ## Related pages
 
