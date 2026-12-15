@@ -65,7 +65,17 @@ In your AI tool's MCP settings, add a server with:
 1. The **Server URL** shown on the MCP Tokens page.
 2. An `Authorization` header set to `Bearer` followed by your token.
 
-Claude Desktop, Cursor, Windsurf, and n8n all support this. Look for "MCP servers" in their settings.
+Claude Desktop, Cursor, Windsurf, Codex CLI, and n8n all support this. Look for "MCP servers" in their settings.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the MCP server configuration panel in Claude Desktop or Cursor, showing where to paste the Server URL and Authorization header._
+
+### OAuth sign-in with AI coding tools
+
+Some AI tools — including **Codex CLI** — use an OAuth browser flow instead of a static Bearer token. After you run the tool's login command, it opens a browser window for you to sign in to Knotie AI, then redirects back to a local callback address (for example `http://127.0.0.1:12345/callback`).
+
+**This flow is fully supported.** Knotie AI accepts loopback callback addresses (`127.0.0.1`, `localhost`, and `::1`) as equivalent when matching the redirect URI, so the sign-in succeeds regardless of which loopback hostname the tool registered or the browser sends.
+
+> 🎬 **Video walkthrough:** _Record a short clip showing Codex CLI's `auth login` command opening the browser sign-in and completing the OAuth flow with a Knotie AI MCP server._
 
 ## Tool modes (full vs meta)
 
@@ -92,6 +102,9 @@ The token stops working immediately.
 - **Token not working:** check you copied the whole token with no extra spaces, and that it hasn't expired.
 - **A tool is refused:** the token's **Tool Scope** may not include that app or tool. Create a new token with the right scope.
 - **Tool Scope is greyed out:** choose a **Customer** first.
+- **OAuth sign-in fails with "redirect mismatch" (Codex CLI or similar):** this was a known issue where Next.js internally rewrites loopback IP addresses (`127.0.0.1`) to `localhost`, causing the OAuth callback to be rejected. This is fixed as of December 2026 — update your Knotie AI instance if you are self-hosting an older version. No action is needed on hosted accounts.
+
+> Source: [knotie-ai-pro#2283](https://github.com/avijeett007/knotie-ai-pro/pull/2283) — _fix(mcp-oauth): Codex/loopback sign-in refused — Next.js rewrites 127.0.0.1 to localhost_
 
 ## Related pages
 
