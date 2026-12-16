@@ -1,0 +1,135 @@
+---
+title: "Security hardening (December 2026)"
+description: "Required configuration changes and new security features introduced in the December 2026 security release. Apply before deploying to production."
+---
+
+## Overview
+
+The December 2026 security release consolidates over 30 open security fixes and clears dependency advisories for the main application. This page covers what platform operators and partners need to know before and after deploying this release.
+
+<Warning>
+  Several of the new security controls start in **log-only mode**. The platform logs the violations but does not enforce them yet. **Each control below that starts in log mode must be switched to `enforce` to actually close the security gap.** Set a date for each one before deploying.
+</Warning>
+
+> 📷 **Screenshot needed:** _Add a screenshot of the Mission Control admin panel showing the new security status indicators (MFA required banner, rate limit counters)._
+
+> 🎬 **Video walkthrough:** _Record a short clip walking through the pre-deploy checklist — setting the required env vars, checking admin access, and verifying security headers in the browser._
+
+---
+
+## Before deploying: required steps
+
+### 1. Admin access and ADMIN_EMAILS
+
+Admin MFA is now **enforced by default**. Before deploying:
+
+- Every Mission Control admin whose email domain is not `@knotie-ai.pro` must be listed in the `ADMIN_EMAILS` environment variable (comma-separated). Anyone not listed gets a **403** after the deploy.
+- Admins who already have an authenticator app set up will be asked to sign in again after the deploy. Admins without MFA configured stay signed in until their session expires.
+- To run without enforced MFA (not recommended): set `FEATURE_ADMIN_MFA_ENFORCED=false`.
+
+### 2. Required environment variables
+
+The following variables are now required. Routes return `500 not_configured` without them. Use `scripts/diagnostics/check-security-env.sh` to verify inside a running container — it prints variable names only, never values.
+
+**Main application:**
+
+| Variable | Used for |
+|---|---|
+| `CRON_SECRET` | Authenticates cron and internal routes |
+| `INTERNAL_API_KEY` | Internal service-to-service calls |
+| `KNOTIE_MANAGER_API_KEY` | KnotieManager API |
+| `NEXT_PUBLIC_APP_URL` | Canonical app URL for redirects |
+| `ENCRYPTION_KEY` | At-rest encryption |
+| `JWT_SECRET` | Partner session tokens |
+| `ANALYTICS_STANDARD_API_KEY` | Analytics service auth |
+| `ANALYTICS_API_KEY` | Analytics service auth |
+| `ADMIN_API_KEY` | Admin API calls |
+| `REDIS_URL` | Required on every app process |
+
+**Connect Hub:**
+
+| Variable | Used for |
+|---|---|
+| `JWT_SECRET` | Must match the app's value |
+| `MONITORING_API_KEY` | Prometheus scraper |
+
+**Analytics service:**
+
+| Variable | Used for |
+|---|---|
+| `MONITORING_API_KEY` | Prometheus scraper auth |
+| `LITELLM_MASTER_KEY` | LiteLLM AI gateway |
+| `LITELLM_SALT_KEY` | LiteLLM credential encryption |
+
+<Warning>
+  **LiteLLM salt key:** if the analytics service has been running without an explicit `LITELLM_SALT_KEY`, it has been using a built-in default. Set `LITELLM_SALT_KEY` to that same built-in value first. Using a different value makes all stored provider credentials unreadable.
+</Warning>
+
+### 3. Rotate these secrets (still in git history)
+
+The following values were removed from the codebase but are still in git history. Rotate them before or immediately after deploying:
+
+- **`INTERNAL_API_KEY`** — also appears in SigNoz span names; rotate on the app, analytics (`APP_API_KEY`), and KnotieManager (`EMAIL_SERVICE_API_KEY`) together.
+- **Clerk** secret key and webhook secret.
+- **Partner `JWT_SECRET`** — confirm whether the value quoted in old docs was ever a live value.
+- **LiteLLM** master and salt keys (rotating the salt requires re-encrypting stored provider credentials — plan a maintenance window).
+- **Neon owner password.**
+- Miscellaneous sample tokens removed from `public/test-widget.html` and conversation dumps.
+
+### 4. Deploy order
+
+Deploy the **main application before** Connect Hub. The Hub depends on the updated app.
+
+---
+
+## New security controls: log-only switches
+
+These controls start in `log` mode. They record violations but do not block them. Switch each to `enforce` once you have confirmed normal traffic in SigNoz.
+
+| Environment variable | Default | Still open while in `log` mode |
+|---|---|---|
+| `HUB_TENANT_ROUTE_AUTH` | `log` | Anyone with a tenantId and partnerId can call Hub `/ghl/*`, `/calendars`, `/locations`, `/dynamic-options`, and OAuth routes |
+| `ANALYTICS_WEBHOOK_SIGNATURE_MODE` | `log` | Forged Ultravox/ElevenLabs/n8n/Knova webhook events are stored and queued for billing |
+| `HUB_RETELL_INBOUND_SIGNATURE` | `log` | Retell inbound calls to the Hub are not signature-checked |
+| `WHITELABEL_AUTH_IP_LIMIT` | `log` | Per-IP limit on customer white-label sign-in; per-email limits are enforced regardless |
+
+**Before enforcing the IP limit (`WHITELABEL_AUTH_IP_LIMIT=enforce`):** confirm in SigNoz that the right-most `X-Forwarded-For` entry is the real visitor IP. Set `TRUSTED_XFF_CLIENT_HOP` if needed.
+
+---
+
+## Cloudflare edge secret
+
+A new `EDGE_PROXY_SECRET` lets the platform verify that a request arrived through your Cloudflare worker before trusting `CF-Connecting-IP` for rate-limiting purposes.
+
+1. Set `EDGE_PROXY_SECRET` to the same value on the app and on the worker: `wrangler secret put EDGE_PROXY_SECRET`.
+2. Redeploy `cloudflare-worker-latest.js`.
+
+**Until the secret is live:** sign-in buckets that originate from Cloudflare edge addresses are treated as requests with no client IP. Each edge address gets its own enforced bucket at 20× the per-IP limit. Real client IPs are enforced as normal.
+
+---
+
+## Partner sign-in rate limiting
+
+Partners who enter an incorrect password too many times from the same device or network will see a **429 Too Many Requests** response. This is now enforced by default.
+
+- 10 failed password attempts from one email and IP triggers a temporary lockout.
+- After 15 minutes, sign-in attempts from that IP are allowed again.
+- A correct password from a different IP works immediately.
+- The per-email lockout counts **failed passwords only** — a correct password from any IP always succeeds, even during a lockout for that IP.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the "Too many sign-in attempts" error message shown to the partner._
+
+---
+
+## Deferred — not in this release
+
+The following items require a Next.js major version upgrade (tracked separately as KNOTI-1285 and the Next.js 15 upgrade):
+
+- **Next.js** critical advisories (GHSA-9g9p-9gw9-jx7f and others): requires Next.js ≥ 15.5.13.
+- **zod 3** high advisory (GHSA-mhx-c7xc-m3w5): fixed only in zod 4; zod is used in 296 files.
+
+For analytics, Connect Hub, and commerce upgrades still pending, see the full list in the [source PR](https://github.com/avijeett007/knotie-ai-pro/pull/2286).
+
+---
+
+> Source: [knotie-ai-pro#2286](https://github.com/avijeett007/knotie-ai-pro/pull/2286) — _security: consolidate the open security-fix backlog + clear dependency advisories on Next.js 14_

@@ -42,3 +42,10 @@ Use the same Google account email you signed up with to avoid creating a duplica
 - **Wrong account selected** — click "Switch account" on the Google account picker. Make sure you use the same email for every login.
 - **Redirect loops after Google login** — clear cookies for knotie-ai.pro and try again.
 - **Missing profile photo** — if your Google photo doesn't load, a placeholder icon is shown instead. This doesn't affect your signup.
+- **Redirect goes to the wrong page after Google login** — the platform now validates the destination before redirecting. If a bookmark or external link included a custom `returnTo` value, it is checked and replaced with your dashboard if it points outside the platform. This is expected security behaviour — navigate to your intended page from the dashboard.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the Google sign-in button on the Partner Login page._
+
+---
+
+> Source: [knotie-ai-pro#2286](https://github.com/avijeett007/knotie-ai-pro/pull/2286) — _security: consolidate the open security-fix backlog + clear dependency advisories on Next.js 14_
