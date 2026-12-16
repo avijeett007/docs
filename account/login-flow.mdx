@@ -180,6 +180,12 @@ On a shared computer, close the browser after signing out and do not save the pa
 - That's expected — see [Passwordless sign-in](/account/passwordless-login). Enter your
   email address and use your passkey, or the one-time link we email you.
 
+**"Too many sign-in attempts" / 429 error**
+- After several incorrect password attempts from the same device or network, your account is temporarily locked for that device.
+- **Wait 15 minutes** and try again, or sign in from a different network.
+- If you remember your password, it will work from a different IP address immediately.
+- Use **"Forgot password?"** to reset if you've forgotten it — a reset does not require waiting for the lockout to expire.
+
 **"Invalid credentials" on login**
 - Check your email spelling — use the address from your welcome email
 - Your temporary password expires after first use — must be changed immediately
@@ -198,3 +204,7 @@ On a shared computer, close the browser after signing out and do not save the pa
 **Onboarding steps not saving progress**
 - Progress saves automatically after each step
 - If a step doesn't save, try completing it again or refresh the dashboard
+
+---
+
+> Source: [knotie-ai-pro#2286](https://github.com/avijeett007/knotie-ai-pro/pull/2286) — _security: consolidate the open security-fix backlog + clear dependency advisories on Next.js 14_
