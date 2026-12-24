@@ -1,0 +1,32 @@
+---
+title: "How clip length is measured"
+description: "How Media Studio works out the length of your clip, and which clips are refused."
+---
+
+## Overview
+
+For styles that work on your clip, the clip length is the price. Media Studio reads the length from the video frames themselves, the way a video player does, instead of trusting a single length field in the file.
+
+## What you may notice
+
+- **A clip trimmed without re-encoding** can still hold the cut part inside the file. It is priced on everything in the file, so the length may be longer than what plays. The price shown before you confirm already includes this.
+- **A very low frame rate clip** (about one picture a second) can measure a few seconds longer than it plays.
+- **Browser recordings saved as WebM with no stated length** are still refused.
+
+## Clips that are refused
+
+These are refused with the message asking you to re-save the clip as an MP4 or WebM. Nothing is charged:
+
+- Fragmented MP4 files
+- MPEG-1, MPEG-2, DV, uncompressed and other unusual video formats
+- WebM files that list clusters in an index, pack several frames in one block, have parts over 8 MB, or exceed 64 MB in total
+
+**Fix:** export the clip again as a standard MP4 (H.264) or WebM and upload it.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the "please re-save it as an MP4 or WebM" message in the confirm sheet._
+
+> 🎬 **Video walkthrough:** _Record a short clip walking through re-exporting a clip as MP4 and running a clip style on it._
+
+See also [Clip styles and the quote step](/customer-management/media-studio-clip-styles).
+
+> Source: [knotie-ai-pro#2331](https://github.com/avijeett007/knotie-ai-pro/pull/2331) — _read a clip's real length from its frames_
