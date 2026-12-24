@@ -1,0 +1,47 @@
+---
+title: "Clip styles and the quote step"
+description: "How Media Studio prices and runs styles that work on your own video clip."
+---
+
+## Overview
+
+Some Media Studio styles, such as the clip upscale, work on a video you already have in your Library. For these styles the length of the clip sets the price, so Media Studio measures your file itself before it shows a price and again before it charges you.
+
+## Use a clip style
+
+1. Open your **Library** and make sure the clip is uploaded there.
+2. Choose a clip style from **Recipes**, or open **Do more** on the clip.
+3. The confirm sheet shows the price **you** will be charged. **Confirm** stays disabled until that price is known.
+4. Select **Confirm** to start.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the clip confirm sheet showing the customer price and the disabled Confirm button while the quote loads._
+
+> 🎬 **Video walkthrough:** _Record a short clip walking through running the clip upscale from the Library "Do more" menu, including the quote step._
+
+## What changed
+
+- The upscale style no longer asks "How long is it?". The length is measured from the file.
+- The "Do more" menu no longer assumes 15 seconds for every clip.
+- A clip must come from your Library. A web link is not accepted as the clip for the upscale style.
+- Storyboard cards measure the clip before checking that the card is complete, so clip styles now run from a card.
+- A retry measures the clip again from your Library.
+
+## Limits and errors
+
+| Message or situation | What to do |
+|---|---|
+| Clip is over 60 seconds (60.03 s counts as over) | Trim the clip and upload it again. Nothing is charged. |
+| The clip length cannot be read | Re-save it as an MP4 or WebM and upload it again. Nothing is charged. |
+| Confirm is disabled | Wait for the price to load. If it does not, reopen the sheet. |
+
+## For developers
+
+Agents and integrations can ask for a price without starting a job:
+
+```http
+POST /api/whitelabel/media-studio/one-shot/quote
+```
+
+It takes the same request body as the one-shot run and returns the price for that customer. It never charges. Requests that still send `clipSeconds` keep working, but the value is ignored.
+
+> Source: [knotie-ai-pro#2330](https://github.com/avijeett007/knotie-ai-pro/pull/2330) — _charge the clip upscale by the file's real length, and run clip styles from cards_
