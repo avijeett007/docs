@@ -13,11 +13,28 @@ Select **Connect to my agents** from Media Studio to create a media-only connect
 
 1. Open **Media Studio**.
 2. Select **Connect to my agents**.
-3. Choose the creation limit that fits the work: everyday, one short film, or a full production.
+3. Read the note on the panel: the connection spends from your credit balance and can never spend more than you hold.
 4. Select **Generate connection**.
 5. Follow the setup shown for your agent or automation tool.
 
 The connection is limited to Media Studio creation and gallery actions. The agent quotes a job before it uses credits, and a refused job is not charged.
+
+## Spending and your credit balance
+
+Connections have **no spending cap**. Your credit balance is the only limit, and a job that would take you below zero is refused with nothing charged.
+
+- **Check the balance.** Agents can read your balance with the free `CREDIT_BALANCE` tool. It returns whether billing is enabled, your credits, and a top-up link. Quotes also show your balance and the top-up link.
+- **Out of credits.** A refused job says "Nothing has been charged" and includes a link to top up on your portal. If your partner covers your credits, no top-up link is shown.
+- **Connected apps.** The connected-apps list shows credits spent (for example "12.5 credits spent") with no limit or usage bar.
+- **Retries charge once.** `GENERATE_IMAGE`, `GENERATE_VIDEO`, `PIPELINE_ADD_SHOT` and `RECIPE_RUN` accept a `requestKey`. Repeating a call with the same key returns the first job with `replayed: true` and charges nothing. Reusing a key for a different engine returns 409 `REQUEST_KEY_CONFLICT`. A refused charge frees the key, so you can retry after topping up.
+
+<Note>
+Because there is no cap, revoke a connection you no longer need or that may have been exposed. Existing connections only gain `CREDIT_BALANCE` when they are created again; they can still see the balance in quotes and refusal messages.
+</Note>
+
+> 📷 **Screenshot needed:** _Add a screenshot of the "Connect to my agents" panel showing the new "spends from your balance" line, and the connected-apps list with "credits spent"._
+
+> 🎬 **Video walkthrough:** _Record a short clip creating a connection, having an agent check its balance, and seeing a refusal with the top-up link._
 
 ## Optional setup files
 
@@ -31,3 +48,5 @@ Treat connection details like a password. Revoke a connection from your Studio t
 
 - [Create with Media Studio](/customer-management/media-studio)
 - [Media Studio projects](/customer-management/media-studio-projects)
+
+> Source: [knotie-ai-pro#2300](https://github.com/avijeett007/knotie-ai-pro/pull/2300) — _KNOTI-1302 MCP connections: no spend cap — the credit balance is the only limit_
