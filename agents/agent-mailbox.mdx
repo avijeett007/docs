@@ -51,6 +51,26 @@ Give each agent the lowest level it needs. You can change it at any time.
 
 Agents can never permanently delete email unless you also turn on **Allow permanent delete**. See [Let agents delete email](/agents/mailbox-delete-tools).
 
+## Give a connected app (Claude, ChatGPT…) your mailbox
+
+When you connect an app by **OAuth sign-in** (for example Claude or ChatGPT), the consent screen can also offer your mailbox.
+
+1. On the consent screen, find **Mailbox**. It is offered to account admins only.
+2. Tick **Mailbox**. It is unticked by default and is **not** included in **Select all**.
+3. Choose an **access level**. It starts at **Read**.
+4. Approve the connection.
+
+If you don't tick **Mailbox**, the app gets no email access at all.
+
+- **Reconnecting is a ceiling.** Approving a new consent first lowers any higher level the same app already held, on every mailbox including paused ones. A previous **Send** grant cannot outlive a new **Read** consent.
+- **Your changes stick.** If you lowered or paused the app's access, that survives a reconnect.
+- **Existing connections** made before this change have no recorded level, so they stay without email until the app is reconnected.
+- These connections are listed on the mailbox's **Agents** tab, and follow the same rules as MCP tokens.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the OAuth consent screen showing the unticked "Mailbox" option and its access-level selector._
+
+> 🎬 **Video walkthrough:** _Record a short clip connecting an app by OAuth, ticking Mailbox at Read level, and seeing the connection on the mailbox's Agents tab._
+
 ## Approve email before it's sent
 
 With **Send approval**, the agent's email is held until you approve or reject it. This is the safer choice for most agents. Only choose **Send** for an agent you trust to email people without review.
@@ -73,3 +93,5 @@ With **Send approval**, the agent's email is held until you approve or reject it
 - [Choose customer integrations](/partner-portal/customers/integration-apps-selection)
 - [Connected app tools](/agents/connected-app-tools)
 - [Phone approvals for agent actions](/agents/phone-approvals)
+
+> Source: [knotie-ai-pro#2359](https://github.com/avijeett007/knotie-ai-pro/pull/2359) — _feat(mcp-oauth): mailbox tools for apps connected by OAuth sign-in_
