@@ -18,6 +18,21 @@ Media Studio lets customers create branded images and video from their portal. T
 
 The table separates your estimated cost, your credits, and what the customer pays. Use it to check the effect of your multiplier.
 
+## Tiers, styles and your prices
+
+Customers buy finished clips and styles in a **cheap, mid or premium tier**. The platform picks the cheapest provider that can make each one and always has a fallback. Provider names, model names and costs are never shown to customers or on MCP connections.
+
+- **Choose which styles you sell.** Turn styles on or off for your customers. Only the styles you sell appear, each with its price.
+- **Set your price per tier and per style.** Your price never sells below cost: if our cost rises above a fixed style or tier price you set, the customer pays the gap (multiplied by your margin).
+- **Styles only.** Switch on **Styles only** to turn raw generation off. Customers can then only run your styles; an upload-based one-tap run is refused with `STYLES_ONLY`, but a customer's own result is still available.
+- **Styles-only MCP link.** You can give customers an MCP link limited to styles.
+- **Choosing a tier over MCP.** Agents can request a tier for clips and styles. A retried call with the same tier returns the first job and charges nothing.
+- **Quotes are exact.** A style's quote counts the reference pictures its @tags bring, and layered images are priced as layers.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the Media Studio settings showing the styles list with per-style prices, the tier prices, and the "Styles only" switch._
+
+> 🎬 **Video walkthrough:** _Record a short clip choosing which styles to sell, setting a tier price, and switching on Styles only._
+
 ## Enable it for a customer
 
 The main Media Studio switch does not grant access to every customer.
@@ -33,3 +48,5 @@ The main Media Studio switch does not grant access to every customer.
 - [Customer Media Studio](/customer-management/media-studio)
 - [Features & add-ons](/partner-portal/customers/features-addons-and-menu-visibility)
 - [Credits](/partner-portal/credits)
+
+> Source: [knotie-ai-pro#2355](https://github.com/avijeett007/knotie-ai-pro/pull/2355) — _KNOTI-1332: media providers, client tiers, partner prices and Styles only_
