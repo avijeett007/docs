@@ -1,0 +1,68 @@
+---
+title: "AI Video Agents"
+description: "Let your customers call an AI avatar in their browser and pay by the minute from their credits."
+---
+
+**AI Video Agents** lets your customers hold live video calls with an AI avatar from their customer portal. They pay by the minute from their credits, and the call stops when the credits run out. Unused time goes back.
+
+<Note>
+Everything is off until Knotie allows your account and sets a price. The experience is listed only for partners Knotie has allowed.
+</Note>
+
+## Turn it on
+
+1. Open **One-Click Experiences** in the Partner Portal.
+2. Find **AI Video Agents** and select **Settings** (also reachable at `/partner/avatars`).
+3. Switch calls **on**.
+4. Set your **price per minute** for customers. It cannot be lower than what you pay Knotie.
+5. Choose who can call: **invite people** by email, or **open calls to all customers**.
+
+Team members need the settings permission to change these options.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the AI Video Agents settings page: on/off switch, price, open-to-all toggle, invitation box and this month's usage._
+
+## How money works
+
+- You (the partner) pay Knotie per minute, and your customer pays you your price. Both are taken **before** the call and the unused part is returned **once** after it.
+- **Free minutes** are your own offer to invited people. See [Free minutes for avatar calls](/partner-portal/experiences/ai-video-agents-free-minutes).
+- Neither balance goes below zero. If a customer cannot pay for a minute they see a **Top up** link. If **you** cannot pay, the customer is not asked for money and you are emailed.
+- A call shorter than 60 seconds cannot start.
+- Customers without AI credits enabled are not charged, and you carry the cost.
+
+Customers see a warning when fewer than 5 minutes remain, at the start of a call cut short by money, and in the last minute.
+
+## What your customers see
+
+Customers who are invited (or all customers, if you opened calls to everyone) get a **Video agents** page at `/platform/avatars` in their portal. They choose an avatar and a role, start the call, read the transcript afterwards and can delete the recording.
+
+> 📷 **Screenshot needed:** _Add a screenshot of the customer portal Video agents page with the avatar picker, role picker and the low-credit warning._
+
+> 🎬 **Video walkthrough:** _Record a short clip walking through enabling AI Video Agents, inviting a customer, and the customer making and ending a call._
+
+## Signup page
+
+The experience has its own signup page. It appears only for allowed partners. You can hide it by turning the experience off in One-Click Experiences.
+
+## Usage
+
+The settings page shows this month's calls, minutes, and credits (yours and your customers') and the list of invited people with minutes left.
+
+## Common errors
+
+| Message | Meaning and fix |
+| --- | --- |
+| Not available | Knotie has not allowed your account, you have no price set, or your credits are empty |
+| Top up | The customer's credits cannot pay for a minute |
+| No page for a customer | They are not invited and calls are not open to all |
+
+## For developers
+
+The customer portal uses `GET /api/avatars/me`, `POST /api/avatars/calls` and `POST /api/avatars/calls/:id/end`. A refusal for lack of credits is `402 no_credits` with `needed`, `balance` and `topUpUrl`.
+
+## Related pages
+
+- [One-Click Experiences](/partner-portal/experiences/overview)
+- [Avatar video calls (pilot)](/customer-management/avatar-video-calls)
+- [Credits](/partner-portal/credits)
+
+> Source: [knotie-ai-pro#2362](https://github.com/avijeett007/knotie-ai-pro/pull/2362) — _paid video calls, portal page and vendor layer_
